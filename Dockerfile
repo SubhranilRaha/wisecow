@@ -20,6 +20,11 @@ RUN groupadd --gid 10001 wisecow \
  && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin wisecow \
  && install -d -o 10001 -g 10001 /app
 
+ RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      fortune-mod fortunes-min cowsay netcat-openbsd tini \
+ && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 COPY --chown=10001:10001 --chmod=0755 wisecow.sh /app/wisecow.sh
 COPY --chown=10001:10001 LICENSE /app/LICENSE
