@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -20,6 +19,9 @@ jobs:
   build-and-push:
     name: Build and push image
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     outputs:
       image_tag: ${{ steps.vars.outputs.sha_short }}
     steps:
@@ -62,3 +64,35 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  update-manifest:
+    name: Bump image tag in Git (Argo CD deploys it)
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.build-and-push.outputs.image_tag }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set image tag in k8s/deployment.yaml
+        run: |
+          sed -i -E "s#(image: ${IMAGE_NAME}:).*#\1${TAG}#" k8s/deployment.yaml
+          grep -n "image:" k8s/deployment.yaml
+
+      - name: Commit and push (skip CI to avoid a loop)
+        run: |
+          if git diff --quiet; then
+            echo "Image tag already ${TAG}; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add k8s/deployment.yaml
+          git commit -m "chore(deploy): wisecow image ${TAG} [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
