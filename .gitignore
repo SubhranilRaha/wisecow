@@ -1,0 +1,8 @@
+# FIFO created by wisecow.sh at runtime
+response
+
+# local tooling
+*.log
+.DS_Store
+.idea/
+.vscode/
