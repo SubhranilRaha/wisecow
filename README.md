@@ -1,4 +1,19 @@
-# Wisecow on Kubernetes: containerised, TLS-secured, GitOps-deployed
+---
+ 
+# Problem Statement 2: monitoring scripts
+ 
+Two of the four objectives, in `scripts/`:
+ 
+| Objective | Script | Language |
+|---|---|---|
+| 1. System Health Monitoring | [`scripts/system_health.sh`](scripts/system_health.sh) | Bash |
+| 4. Application Health Checker | [`scripts/app_health_check.py`](scripts/app_health_check.py) | Python 3.8+ (standard library only) |
+ 
+Both scripts write to the console and to a log file, include the timezone in every timestamp, and use the same exit codes, so cron, CI or another monitor can act on the result without parsing text:
+
+
+
+# Problem Statement 1: Wisecow on Kubernetes: containerised, TLS-secured, GitOps-deployed
 
 > **Fork notice:** This repository is a fork of [nyrahul/wisecow](https://github.com/nyrahul/wisecow) by Rahul Jadhav, licensed under Apache-2.0. The application (`wisecow.sh`) is the original author's work. This fork adds containerisation, Kubernetes manifests, CI/CD and TLS for the **AccuKnox DevOps Trainee** assignment (Problem Statement 1).
 
