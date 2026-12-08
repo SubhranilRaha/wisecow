@@ -18,3 +18,12 @@ ingressClass:
 providers:
   kubernetesIngress:
     enabled: true
+    publishedService:
+      enabled: false
+additionalArguments:
+  - "--providers.kubernetesingress.ingressendpoint.ip=127.0.0.1"
+updateStrategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxUnavailable: 1    # hostPorts allow only one Traefik pod per node:
+    maxSurge: 0          # stop the old pod first, then start the new one
