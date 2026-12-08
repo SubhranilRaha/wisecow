@@ -34,4 +34,4 @@ USER 10001:10001
 EXPOSE 4499
 
 # tini = PID 1: forwards SIGTERM to the whole process group (-g) and reaps zombie children
-ENTRYPOINT ["/usr/bin/tini", "-g", "--", "/app/wisecow.sh"]
+ENTRYPOINT ["/usr/bin/tini", "-g", "-e", "143", "--", "/app/wisecow.sh"]
