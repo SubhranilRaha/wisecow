@@ -3,6 +3,8 @@ name: CI/CD - build, push and deploy Wisecow
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "scripts/**" 
   workflow_dispatch:
 
 permissions:
