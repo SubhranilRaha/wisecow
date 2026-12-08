@@ -1,0 +1,4 @@
+# Allowlist: exclude everything, then add back only what the image needs
+*
+!wisecow.sh
+!LICENSE
