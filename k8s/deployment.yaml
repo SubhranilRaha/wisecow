@@ -31,7 +31,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: wisecow
-          image: ghcr.io/subhranilraha/wisecow:39a7e0a
+          image: ghcr.io/subhranilraha/wisecow:5386d53
           imagePullPolicy: IfNotPresent
           workingDir: /tmp                   # script runs mkfifo in its cwd
           ports:
